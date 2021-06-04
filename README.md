@@ -1,3 +1,0 @@
-# xrefresh
-
-The xrefresh package
