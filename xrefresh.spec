@@ -1,18 +1,20 @@
-Name:       xrefresh
-Version:    1.0.6
-Release:    2%{?dist}
-Summary:    Refresh all or part of an X screen
+Name:           xrefresh
+Version:        1.0.6
+Release:        3%{?dist}
+Summary:        Refresh all or part of an X screen
 
-License:    MIT
-URL:        https://www.x.org
-Source0:    https://www.x.org/pub/individual/app/%{name}-%{version}.tar.bz2
+License:        MIT
+URL:            https://www.x.org
+Source0:        %{url}/pub/individual/app/%{name}-%{version}.tar.bz2
 
-BuildRequires:  automake libtool
-BuildRequires:  gcc make
+BuildRequires:  automake
+BuildRequires:  gcc
+BuildRequires:  libtool
+BuildRequires:  make
 BuildRequires:  pkgconfig(x11)
 BuildRequires:  pkgconfig(xorg-macros) >= 1.8
 
-Obsoletes:  xorg-x11-server-utils < 7.7-40
+Obsoletes:      xorg-x11-server-utils < 7.7-40
 
 %description
 xrefresh is a simple X program that causes all or part of your screen to be
@@ -31,10 +33,16 @@ autoreconf -v --install
 
 %files
 %license COPYING
+%doc ChangeLog README
 %{_bindir}/%{name}
 %{_mandir}/man1/%{name}.1*
 
 %changelog
+* Fri Jul 02 2021 Davide Cavalca <dcavalca@fedoraproject.org> - 1.0.6-3
+- Unretire package
+- Install docs
+- Misc spec cosmetic changes
+
 * Thu Apr 08 2021 Peter Hutterer <peter.hutterer@redhat.com> - 1.0.6-2
 - Fix Obsoletes line to actually obsolete the -39 server-utils (#1932754)
 
