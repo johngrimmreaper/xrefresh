@@ -1,15 +1,13 @@
 Name:           xrefresh
-Version:        1.0.6
+Version:        1.0.7
 Release:        %autorelease
 Summary:        Refresh all or part of an X screen
 
 License:        MIT
 URL:            https://www.x.org
-Source0:        %{url}/pub/individual/app/%{name}-%{version}.tar.bz2
+Source0:        %{url}/pub/individual/app/%{name}-%{version}.tar.xz
 
-BuildRequires:  automake
 BuildRequires:  gcc
-BuildRequires:  libtool
 BuildRequires:  make
 BuildRequires:  pkgconfig(x11)
 BuildRequires:  pkgconfig(xorg-macros) >= 1.8
@@ -24,7 +22,6 @@ repainted.
 %autosetup
 
 %build
-autoreconf -v --install
 %configure --disable-silent-rules
 %make_build
 
@@ -33,7 +30,7 @@ autoreconf -v --install
 
 %files
 %license COPYING
-%doc ChangeLog README
+%doc ChangeLog README.md
 %{_bindir}/%{name}
 %{_mandir}/man1/%{name}.1*
 
